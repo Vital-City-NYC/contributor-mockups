@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Vital City — contributor avatar treatments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111111;
+    --ink-2:#2a2a2a;
+    --paper:#fbf9f4;
+    --paper-2:#f3efe7;
+    --paper-3:#e8e3d6;
+    --rule:#1a1a1a;
+    --muted:#6b6863;
+    --accent:#b8341b;
+    --accent-2:#1f3a5f;
+    --gold:#c8a24a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+  body{font-family:"Inter",system-ui,sans-serif;font-size:16px;line-height:1.55}
+  .wrap{max-width:1280px;margin:0 auto;padding:64px 40px 120px}
+
+  .kicker{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);font-weight:500}
+  h1{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:56px;line-height:1.02;margin:6px 0 8px;letter-spacing:-0.025em}
+  .lede{font-family:"Fraunces",Georgia,serif;font-size:21px;line-height:1.42;color:var(--ink-2);max-width:780px;margin:18px 0 0;font-weight:400}
+  .constraint{margin-top:28px;padding:14px 18px;background:var(--paper-2);border-left:3px solid var(--accent-2);font-size:14.5px;color:var(--ink-2);max-width:820px}
+  .constraint b{color:var(--ink)}
+
+  /* part headers */
+  .part{margin-top:96px;padding-top:36px;border-top:3px double var(--rule)}
+  .part-tag{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted)}
+  .part h2{font-family:"Fraunces",serif;font-weight:500;font-size:42px;line-height:1.05;margin:8px 0 12px;letter-spacing:-0.022em}
+  .part-intro{font-size:15.5px;color:var(--ink-2);max-width:760px;margin:0 0 8px}
+
+  /* option block */
+  .opt{margin-top:64px}
+  .opt-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .opt-num{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.2em;color:var(--muted)}
+  .opt-name{font-family:"Fraunces",serif;font-size:26px;font-weight:500;letter-spacing:-0.015em;margin:0}
+  .opt-tag{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:3px 7px}
+  .opt-note{font-size:14.5px;color:var(--ink-2);max-width:780px;margin:8px 0 28px;line-height:1.5}
+  .opt-note b{color:var(--ink)}
+
+  /* row of avatars */
+  .row{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px;align-items:start}
+  .cell{text-align:center}
+  .name{font-family:"Fraunces",serif;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.15;margin:18px 0 4px}
+  .sub{font-size:12px;color:var(--muted);font-family:"JetBrains Mono",monospace;letter-spacing:0.1em;text-transform:uppercase}
+
+  /* base avatar slot — circle 160px so we mirror current Ghost layout */
+  .av{width:160px;height:160px;border-radius:50%;margin:0 auto;overflow:hidden;background:var(--paper-2);position:relative;display:flex;align-items:center;justify-content:center}
+
+  /* ====== PHOTO TREATMENTS ====== */
+
+  /* p1 — current Vital City line illustrations (reference) */
+  .p1{background:#fff}
+  .p1 img{width:100%;height:100%;object-fit:contain}
+
+  /* p2 — graphic high-contrast B&W (recommended) */
+  .p2 img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(0.98)}
+
+  /* p3 — duotone (ink + paper) */
+  .p3{background:var(--paper-2)}
+  .p3 .duo{position:absolute;inset:0;background:var(--paper-2)}
+  .p3 .duo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.4) brightness(1.05);mix-blend-mode:multiply;opacity:0.92}
+  .p3 .duo::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(184,52,27,0.0),rgba(184,52,27,0.18));mix-blend-mode:multiply;pointer-events:none}
+
+  /* p4 — halftone / newsprint */
+  .p4{background:var(--paper-2)}
+  .p4 img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.55) brightness(1.05)}
+  .p4::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(circle,rgba(17,17,17,0.55) 1px,transparent 1.3px);
+    background-size:4px 4px;
+    mix-blend-mode:screen;
+    opacity:0.85;
+  }
+
+  /* p5 — high-contrast threshold / poster (looks like an etching) */
+  .p5{background:var(--paper)}
+  .p5 img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(2.4) brightness(1.1)}
+
+  /* p6 — soft sepia/warm grayscale on tinted ring */
+  .p6{background:var(--paper-3);box-shadow:inset 0 0 0 1px var(--ink)}
+  .p6 img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(0.18) contrast(1.05) brightness(0.98);transform:scale(0.92);border-radius:50%}
+
+  /* ====== NO-PHOTO TREATMENTS ====== */
+
+  .ini-base{font-family:"Fraunces",serif;font-weight:500;letter-spacing:-0.04em;line-height:1}
+
+  /* n1 — solid ink, single initial in gold */
+  .n1{background:var(--ink);color:var(--paper)}
+  .n1 .ini{font-size:88px;color:var(--gold)}
+
+  /* n2 — paper, two-letter monogram, hairline border (most "Vital City") */
+  .n2{background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
+  .n2 .ini{font-size:60px}
+
+  /* n3 — ink with initial + small gold superscript surname */
+  .n3{background:var(--ink);color:var(--paper)}
+  .n3 .ini{font-size:78px}
+  .n3 .ini sup{font-size:30px;color:var(--gold);vertical-align:super;margin-left:-2px;font-weight:400}
+
+  /* n4 — color-block (rotates ink / red / blue / paper) */
+  .n4-ink{background:var(--ink);color:var(--paper)}
+  .n4-red{background:var(--accent);color:var(--paper)}
+  .n4-blue{background:var(--accent-2);color:var(--paper)}
+  .n4-paper{background:var(--paper-2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .n4 .ini{font-size:74px}
+
+  /* n5 — halftone dot field with initial overlaid */
+  .n5{background:var(--paper-2);color:var(--ink);overflow:hidden}
+  .n5::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(circle,var(--ink) 1.2px,transparent 1.6px);
+    background-size:7px 7px;
+    opacity:0.32;
+  }
+  .n5 .ini{font-size:78px;position:relative;z-index:2;background:var(--paper-2);padding:0 12px}
+
+  /* n6 — typographic only: no circle, just the surname in serif */
+  .n6-wrap{width:160px;height:160px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 6px}
+  .n6-wrap .first{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)}
+  .n6-wrap .last{font-family:"Fraunces",serif;font-size:30px;font-weight:500;line-height:1;letter-spacing:-0.02em;margin-top:6px;text-align:center}
+
+  /* n7 — VC wordmark monogram (treats every photo-less person as VC house byline) */
+  .n7{background:var(--paper);box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink);flex-direction:column;gap:6px}
+  .n7 .vc{font-family:"Fraunces",serif;font-size:28px;font-weight:600;letter-spacing:-0.04em}
+  .n7 .vc::after{content:"·";margin:0 6px;color:var(--accent)}
+  .n7 .ini{font-size:34px;letter-spacing:-0.02em}
+
+  /* verdict bar */
+  .verdict{margin-top:24px;padding:14px 18px;background:var(--paper-2);border-left:3px solid var(--accent);font-size:14px;color:var(--ink-2);max-width:820px}
+  .verdict b{color:var(--ink)}
+
+  .pick{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--paper);background:var(--accent);padding:3px 8px;margin-left:10px}
+
+  footer{margin-top:120px;padding-top:24px;border-top:1px solid var(--rule);font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+
+  @media (max-width:900px){
+    .row{grid-template-columns:repeat(2,1fr)}
+    h1{font-size:40px}
+    .part h2{font-size:32px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Vital City &nbsp;/&nbsp; contributor avatars &nbsp;/&nbsp; v2</div>
+    <h1>What goes in the circle?</h1>
+    <p class="lede">Ghost gives us one image slot per contributor and not much else. So the real question is: how should that 160-pixel circle look — both when there is a headshot, and when there isn't? Examples below use real photos of actual Vital City contributors.</p>
+    <div class="constraint"><b>Constraint:</b> Ghost CMS controls the page layout. We can change the artwork inside the image slot and (with a small theme tweak) the fallback that appears when no image is uploaded. Everything below is designed to slot into that single circular space.</div>
+  </header>
+
+  <!-- ============================================== PART A: PHOTOS -->
+  <section class="part">
+    <div class="part-tag">Part A &nbsp;·&nbsp; contributors with headshots</div>
+    <h2>Treating the photo</h2>
+    <p class="part-intro">All four use the same source photo so you can compare. The goal is a single, consistent graphic look that survives whatever resolution or background the original headshot has.</p>
+
+    <!-- A1 reference -->
+    <div class="opt">
+      <div class="opt-head">
+        <span class="opt-num">A1</span>
+        <h3 class="opt-name">Current — soft line illustration</h3>
+        <span class="opt-tag">reference</span>
+      </div>
+      <p class="opt-note">For comparison: the actual line illustrations on Vital City today, pulled live from the site. Charming and distinct, but each one requires custom artwork — there's a real backlog for contributors who don't have one.</p>
+      <div class="row">
+        <div class="cell"><div class="av p1"><img src="photos/line_ahalt.png" alt=""></div><div class="name">Cyrus Ahalt</div></div>
+        <div class="cell"><div class="av p1"><img src="photos/line_alcorn.png" alt=""></div><div class="name">Ted Alcorn</div></div>
+        <div class="cell"><div class="av p1"><img src="photos/line_ades.png" alt=""></div><div class="name">Daniel Ades</div></div>
+        <div class="cell"><div class="av p1"><img src="photos/line_asher.png" alt=""></div><div class="name">Jeff Asher</div></div>
+      </div>
+    </div>
+
+    <!-- A2 -->
+    <div class="opt">
+      <div class="opt-head">
+        <span class="opt-num">A2</span>
+        <h3 class="opt-name">Graphic black &amp; white</h3>
+        <span class="pick">recommended</span>
+      </div>
+      <p class="opt-note">A single CSS filter (grayscale + boosted contrast) gives every photo the same editorial weight, regardless of source. <b>Zero illustrator effort</b> — uploads just work. Reads as serious, journalistic, evergreen.</p>
+      <div class="row">
+        <div class="cell"><div class="av p2"><img src="photos/ahalt.jpg" alt=""></div><div class="name">Cyrus Ahalt</div></div>
+        <div class="cell"><div class="av p2"><img src="photos/alcorn.jpg" alt=""></div><div class="name">Ted Alcorn</div></div>
+        <div class="cell"><div class="av p2"><img src="photos/arnold.jpg" alt=""></div><div class="name">John Arnold</div></div>
+        <div class="cell"><div class="av p2"><img src="photos/asher.jpg" alt=""></div><div class="name">Jeff Asher</div></div>
+      </div>
+    </div>
+
+    <!-- A3 -->
+    <div class="opt">
+      <div class="opt-head">
+        <span class="opt-num">A3</span>
+        <h3 class="opt-name">Duotone — ink &amp; Vital City red</h3>
+      </div>
+      <p class="opt-note">Same B&W base, but a soft red gradient washes over the highlights. Quietly brands every face without shouting. Risk: starts to feel like a magazine cover rather than a contributor index.</p>
+      <div class="row">
+        <div class="cell"><div class="av p3"><div class="duo"><img src="photos/ahalt.jpg" alt=""></div></div><div class="name">Cyrus Ahalt</div></div>
+        <div class="cell"><div class="av p3"><div class="duo"><img src="photos/alcorn.jpg" alt=""></div></div><div class="name">Ted Alcorn</div></div>
+        <div class="cell"><div class="av p3"><div class="duo"><img src="photos/arnold.jpg" alt=""></div></div><div class="name">John Arnold</div></div>
+        <div class="cell"><div class="av p3"><div class="duo"><img src="photos/asher.jpg" alt=""></div></div><div class="name">Jeff Asher</div></div>
+      </div>
+    </div>
+
+    <!-- A4 -->
+    <div class="opt">
+      <div class="opt-head">
+        <span class="opt-num">A4</span>
+        <h3 class="opt-name">Halftone — newsprint dot pattern</h3>
+      </div>
+      <p class="opt-note">B&W photo overlaid with a fine dot grid, so every face looks printed rather than photographed. Strong "publication" feel and bridges the photo-vs-illustration gap. Heaviest visual treatment of the four.</p>
+      <div class="row">
+        <div class="cell"><div class="av p4"><img src="photos/ahalt.jpg" alt=""></div><div class="name">Cyrus Ahalt</div></div>
+        <div class="cell"><div class="av p4"><img src="photos/alcorn.jpg" alt=""></div><div class="name">Ted Alcorn</div></div>
+        <div class="cell"><div class="av p4"><img src="photos/arnold.jpg" alt=""></div><div class="name">John Arnold</div></div>
+        <div class="cell"><div class="av p4"><img src="photos/asher.jpg" alt=""></div><div class="name">Jeff Asher</div></div>
+      </div>
+    </div>
+
+    <!-- A5 -->
+    <div class="opt">
+      <div class="opt-head">
+        <span class="opt-num">A5</span>
+        <h3 class="opt-name">High-contrast threshold — etching look</h3>
+      </div>
+      <p class="opt-note">Pushes the contrast so far that the photo reads almost like an engraving. Closest to today's line-art feeling but generated automatically. Can be unforgiving on lower-resolution headshots.</p>
+      <div class="row">
+        <div class="cell"><div class="av p5"><img src="photos/ahalt.jpg" alt=""></div><div class="name">Cyrus Ahalt</div></div>
+        <div class="cell"><div class="av p5"><img src="photos/alcorn.jpg" alt=""></div><div class="name">Ted Alcorn</div></div>
+        <div class="cell"><div class="av p5"><img src="photos/arnold.jpg" alt=""></div><div class="name">John Arnold</div></div>
+        <div class="cell"><div class="av p5"><img src="photos/asher.jpg" alt=""></div><div class="name">Jeff Asher</div></div>
+      </div>
+    </div>
+
+    <div class="verdict"><b>Recommendation:</b> A2 (graphic B&W). It's the only one that requires no per-image work, looks consistent across any source photo, and pairs cleanly with any of the no-photo options below.</div>
+  </section>
+
+  <!-- ============================================== PART B: NO-PHOTO -->
+  <section class="part">
+    <div class="part-tag">Part B &nbsp;·&nbsp; contributors without headshots</div>
+    <h2>What fills the open space</h2>
+    <p class="part-intro">Six approaches, ordered from simplest to most distinctive. Each occupies the same circular footprint as a photo, so the grid stays even.</p>
+
+    <!-- B1 -->
+    <div class="opt">
+      <div class="opt-head">
+        <span class="opt-num">B1</span>
+        <h3 class="opt-name">Solid ink, gold initial</h3>
+      </div>
+      <p class="opt-note">Single first-name initial in serif gold on an ink-black field. <b>Quiet and confident</b> — looks like an embossed bookplate. Works best when most contributors have photos and the monograms are the exception.</p>
+      <div class="row">
+        <div class="cell"><div class="av n1"><span class="ini ini-base">L</span></div><div class="name">Liberty Aldrich</div></div>
+        <div class="cell"><div class="av n1"><span class="ini ini-base">P</span></div><div class="name">Paragini Amin</div></div>
+        <div class="cell"><div class="av n1"><span class="ini ini-base">B</span></div><div class="name">Benjamin Arnav</div></div>
+        <div class="cell"><div class="av n1"><span class="ini ini-base">T</span></div><div class="name">Thomas Abt</div></div>
+      </div>
+    </div>
+
+    <!-- B2 -->
+    <div class="opt">
+      <div class="opt-head">
+        <span class="opt-num">B2</span>
+        <h3 class="opt-name">Paper field, two-letter monogram</h3>
+        <span class="pick">recommended</span>
+      </div>
+      <p class="opt-note">Cream background, hairline ink border, two-letter serif monogram. Reads like a printed slug. <b>Visually closest in weight to the B&W photos</b>, so a mixed grid stays even rather than alternating loud / soft.</p>
+      <div class="row">
+        <div class="cell"><div class="av n2"><span class="ini ini-base">La</span></div><div class="name">Liberty Aldrich</div></div>
+        <div class="cell"><div class="av n2"><span class="ini ini-base">Pa</span></div><div class="name">Paragini Amin</div></div>
+        <div class="cell"><div class="av n2"><span class="ini ini-base">Ba</span></div><div class="name">Benjamin Arnav</div></div>
+        <div class="cell"><div class="av n2"><span class="ini ini-base">Ta</span></div><div class="name">Thomas Abt</div></div>
+      </div>
+    </div>
+
+    <!-- B3 -->
+    <div class="opt">
+      <div class="opt-head">
+        <span class="opt-num">B3</span>
+        <h3 class="opt-name">Ink field, initial + gold surname mark</h3>
+      </div>
+      <p class="opt-note">First-name initial big, surname initial small and gold in the upper right. Visually richer than B1, more "designed." Slight risk: starts to feel like a logo.</p>
+      <div class="row">
+        <div class="cell"><div class="av n3"><span class="ini ini-base">L<sup>A</sup></span></div><div class="name">Liberty Aldrich</div></div>
+        <div class="cell"><div class="av n3"><span class="ini ini-base">P<sup>A</sup></span></div><div class="name">Paragini Amin</div></div>
+        <div class="cell"><div class="av n3"><span class="ini ini-base">B<sup>A</sup></span></div><div class="name">Benjamin Arnav</div></div>
+        <div class="cell"><div class="av n3"><span class="ini ini-base">T<sup>A</sup></span></div><div class="name">Thomas Abt</div></div>
+      </div>
+    </div>
+
+    <!-- B4 -->
+    <div class="opt">
+      <div class="opt-head">
+        <span class="opt-num">B4</span>
+        <h3 class="opt-name">Rotating color-block — ink, red, blue, paper</h3>
+      </div>
+      <p class="opt-note">Cycles through the Vital City palette so each no-photo contributor gets a different colored tile, deterministically picked by name. Adds energy and signals "this is a feature, not a placeholder." More assertive than B2.</p>
+      <div class="row">
+        <div class="cell"><div class="av n4 n4-ink"><span class="ini ini-base">La</span></div><div class="name">Liberty Aldrich</div></div>
+        <div class="cell"><div class="av n4 n4-red"><span class="ini ini-base">Pa</span></div><div class="name">Paragini Amin</div></div>
+        <div class="cell"><div class="av n4 n4-blue"><span class="ini ini-base">Ba</span></div><div class="name">Benjamin Arnav</div></div>
+        <div class="cell"><div class="av n4 n4-paper"><span class="ini ini-base">Ta</span></div><div class="name">Thomas Abt</div></div>
+      </div>
+    </div>
+
+    <!-- B5 -->
+    <div class="opt">
+      <div class="opt-head">
+        <span class="opt-num">B5</span>
+        <h3 class="opt-name">Halftone field with initial cut-out</h3>
+      </div>
+      <p class="opt-note">Dot-pattern background (same family as photo treatment A4) with the monogram knocked through. <b>Best pairing if the photos use halftone too</b> — the whole grid feels printed and unified.</p>
+      <div class="row">
+        <div class="cell"><div class="av n5"><span class="ini ini-base">La</span></div><div class="name">Liberty Aldrich</div></div>
+        <div class="cell"><div class="av n5"><span class="ini ini-base">Pa</span></div><div class="name">Paragini Amin</div></div>
+        <div class="cell"><div class="av n5"><span class="ini ini-base">Ba</span></div><div class="name">Benjamin Arnav</div></div>
+        <div class="cell"><div class="av n5"><span class="ini ini-base">Ta</span></div><div class="name">Thomas Abt</div></div>
+      </div>
+    </div>
+
+    <!-- B6 -->
+    <div class="opt">
+      <div class="opt-head">
+        <span class="opt-num">B6</span>
+        <h3 class="opt-name">Typographic only — no circle</h3>
+      </div>
+      <p class="opt-note">Skip the avatar shape entirely: the name itself, set in serif between two ink rules, fills the slot. Treats photo-lessness as an editorial choice rather than a gap. <b>Caveat:</b> only works if Ghost lets us suppress the image element when empty — otherwise it leaves a broken-image circle.</p>
+      <div class="row">
+        <div class="cell"><div class="n6-wrap"><div class="first">Liberty</div><div class="last">Aldrich</div></div><div class="name" style="margin-top:14px">Liberty Aldrich</div></div>
+        <div class="cell"><div class="n6-wrap"><div class="first">Paragini</div><div class="last">Amin</div></div><div class="name" style="margin-top:14px">Paragini Amin</div></div>
+        <div class="cell"><div class="n6-wrap"><div class="first">Benjamin</div><div class="last">Arnav</div></div><div class="name" style="margin-top:14px">Benjamin Arnav</div></div>
+        <div class="cell"><div class="n6-wrap"><div class="first">Thomas</div><div class="last">Abt</div></div><div class="name" style="margin-top:14px">Thomas Abt</div></div>
+      </div>
+    </div>
+
+    <div class="verdict"><b>Recommendation:</b> B2 (paper + two-letter monogram) for a mixed grid, or B4 (color-block rotation) if we want photo-less contributors to feel slightly more vivid than the B&W photos. Both pair cleanly with A2.</div>
+  </section>
+
+  <!-- ============================================== PAIRING -->
+  <section class="part">
+    <div class="part-tag">Part C &nbsp;·&nbsp; how they look mixed</div>
+    <h2>A2 + B2 — the recommended pairing</h2>
+    <p class="part-intro">What an actual row would look like when photos and monograms sit next to each other.</p>
+
+    <div class="row" style="margin-top:36px">
+      <div class="cell"><div class="av p2"><img src="photos/ahalt.jpg" alt=""></div><div class="name">Cyrus Ahalt</div><div class="sub">View articles</div></div>
+      <div class="cell"><div class="av n2"><span class="ini ini-base">La</span></div><div class="name">Liberty Aldrich</div><div class="sub">View articles</div></div>
+      <div class="cell"><div class="av p2"><img src="photos/alcorn.jpg" alt=""></div><div class="name">Ted Alcorn</div><div class="sub">View articles</div></div>
+      <div class="cell"><div class="av n2"><span class="ini ini-base">Pa</span></div><div class="name">Paragini Amin</div><div class="sub">View articles</div></div>
+      <div class="cell"><div class="av n2"><span class="ini ini-base">Ba</span></div><div class="name">Benjamin Arnav</div><div class="sub">View articles</div></div>
+      <div class="cell"><div class="av p2"><img src="photos/arnold.jpg" alt=""></div><div class="name">John Arnold</div><div class="sub">View articles</div></div>
+      <div class="cell"><div class="av n2"><span class="ini ini-base">Ta</span></div><div class="name">Thomas Abt</div><div class="sub">View articles</div></div>
+      <div class="cell"><div class="av p2"><img src="photos/asher.jpg" alt=""></div><div class="name">Jeff Asher</div><div class="sub">View articles</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Vital City &nbsp;·&nbsp; contributor avatar treatments &nbsp;·&nbsp; v2</span>
+    <span>A1–A5 photos &nbsp;/&nbsp; B1–B6 fallbacks</span>
+  </footer>
+
+</div>
+</body>
+</html>
